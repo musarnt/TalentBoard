@@ -1,0 +1,135 @@
+body {
+    /* Un tono gris muy sutil que hace resaltar las tarjetas blancas */
+    background-color: #f3f2ef;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Tarjetas base con diseño moderno */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+/* Microinteracción: la tarjeta se eleva ligeramente al pasar el mouse */
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+
+/* Estilos específicos para las tarjetas de métricas del Dashboard */
+.kpi-card {
+    padding: 1.5rem 1rem;
+}
+
+/* Acentos de color en la base para identificar el tipo de dato sin saturar */
+.kpi-card.users { border-bottom: 4px solid #0d6efd; }
+.kpi-card.open-vacancies { border-bottom: 4px solid #198754; }
+.kpi-card.total-vacancies { border-bottom: 4px solid #0dcaf0; }
+.kpi-card.applications { border-bottom: 4px solid #ffc107; }
+
+.kpi-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.kpi-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #212529;
+    margin: 0;
+}
+
+pre {
+    white-space: pre-wrap;
+}
+
+/* Contenedor de tablas moderno */
+.table-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    overflow: hidden; /* Mantiene los bordes redondeados limpios */
+}
+
+/* Ajustes a la tabla de Bootstrap */
+.table-custom {
+    margin-bottom: 0;
+}
+
+.table-custom thead th {
+    background-color: #f8f9fa;
+    color: #6c757d;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 1rem 1.5rem;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.table-custom tbody td {
+    padding: 1rem 1.5rem;
+    color: #495057;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+/* Fila interactiva */
+.table-custom tbody tr:hover td {
+    background-color: #f8f9fa;
+    transition: background-color 0.2s ease;
+}
+
+/* Estilos refinados para los Badges (Insignias) */
+.badge-status {
+    padding: 0.4em 0.8em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 6px;
+    letter-spacing: 0.3px;
+}
+
+/* Colores de estados (SaaS moderno usa fondos claros con texto oscuro para badges) */
+.status-info { background-color: #e0f2fe; color: #0284c7; }
+.status-success { background-color: #dcfce7; color: #166534; }
+.status-warning { background-color: #fef9c3; color: #854d0e; }
+.status-danger { background-color: #fee2e2; color: #991b1b; }
+
+/* Colores específicos para los roles de usuario */
+.role-admin { background-color: #f3e8ff; color: #6b21a8; }      /* Morado suave */
+.role-recruiter { background-color: #e0e7ff; color: #3730a3; }  /* Índigo */
+.role-candidate { background-color: #f3f4f6; color: #374151; }  /* Gris neutro */
+
+/* Tarjeta específica para formularios (Login, Registro, Crear entidades) */
+.form-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.1);
+    padding: 2.5rem;
+}
+
+/* Mejoras en los inputs para darles un aspecto más limpio */
+.form-control {
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    border: 1px solid #dee2e6;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+.form-label {
+    font-weight: 500;
+    color: #495057;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+}

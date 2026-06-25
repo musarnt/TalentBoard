@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Vacancy Detail')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <a th:href="@{/candidate/vacancies}" class="text-decoration-none text-muted mb-4 d-inline-block fw-medium">
+                <i class="bi bi-arrow-left me-1"></i> Back to Vacancies
+            </a>
+
+            <div class="card border-0 rounded-4 shadow-sm overflow-hidden">
+                <div class="card-body p-4 p-md-5 border-bottom bg-white">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-4">
+                        <div>
+                            <h2 class="fw-bold text-dark mb-3" th:text="${vacancy.title}"></h2>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle px-3 py-2 rounded-pill fw-medium" th:text="${vacancy.category}"></span>
+                                <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-medium" th:text="${vacancy.workModality}"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <form th:action="@{/candidate/apply/{id}(id=${vacancy.id})}" method="post" class="m-0">
+                                <button type="submit" class="btn btn-primary px-5 py-2 rounded-pill shadow-sm fw-medium fs-6">
+                                    Apply Now
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5 bg-white">
+                    <div class="row g-5">
+                        <div class="col-md-8">
+                            <h5 class="fw-bold text-dark mb-4">Job Description</h5>
+                            <p class="text-muted" style="white-space: pre-wrap; line-height: 1.7;" th:text="${vacancy.description}"></p>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="bg-light rounded-4 p-4 border">
+                                <h5 class="fw-bold text-dark mb-4">Job Details</h5>
+
+                                <div th:if="${vacancy.salaryMin != null}" class="d-flex align-items-start mb-4">
+                                    <i class="bi bi-cash-stack text-success fs-4 me-3"></i>
+                                    <div>
+                                        <p class="mb-0 fw-medium text-dark">Salary Range</p>
+                                        <small class="text-muted" th:text="${vacancy.salaryMin + ' - ' + vacancy.salaryMax}"></small>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-start mb-4">
+                                    <i class="bi bi-calendar-check text-primary fs-4 me-3"></i>
+                                    <div>
+                                        <p class="mb-0 fw-medium text-dark">Published On</p>
+                                        <small class="text-muted" th:text="${vacancy.publicationDate}"></small>
+                                    </div>
+                                </div>
+
+                                <div th:if="${vacancy.closingDate != null}" class="d-flex align-items-start">
+                                    <i class="bi bi-calendar-x text-danger fs-4 me-3"></i>
+                                    <div>
+                                        <p class="mb-0 fw-medium text-dark">Closing Date</p>
+                                        <small class="text-muted" th:text="${vacancy.closingDate}"></small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

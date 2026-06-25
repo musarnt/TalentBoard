@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My Vacancies')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container mt-5 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-0">My Vacancies</h2>
+            <p class="text-muted mb-0">Manage your job openings</p>
+        </div>
+        <a th:href="@{/recruiter/vacancies/create}" class="btn btn-primary rounded-pill px-4 shadow-sm">
+            <i class="bi bi-plus-lg me-1"></i> New Vacancy
+        </a>
+    </div>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table table-custom table-borderless table-hover">
+                <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Modality</th>
+                    <th>Status</th>
+                    <th>Publication Date</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="v : ${vacancies}">
+                    <td class="fw-medium text-dark" th:text="${v.title}">Title</td>
+                    <td th:text="${v.category}">Category</td>
+                    <td th:text="${v.workModality}">Modality</td>
+                    <td>
+                        <span class="badge-status"
+                              th:classappend="${
+                                  v.status.name() == 'OPEN' ? 'status-success' :
+                                  (v.status.name() == 'DRAFT' ? 'status-warning' : 'status-danger')
+                              }"
+                              th:text="${v.status}">STATUS</span>
+                    </td>
+                    <td class="text-muted" th:text="${v.publicationDate} ?: '—'">Date</td>
+                    <td class="text-end">
+                        <div class="d-flex gap-1 justify-content-end">
+                            <a th:href="@{/recruiter/vacancies/{id}(id=${v.id})}"
+                               class="btn btn-sm btn-outline-primary rounded-pill px-3">View</a>
+                            <a th:href="@{/recruiter/vacancies/edit/{id}(id=${v.id})}"
+                               class="btn btn-sm btn-outline-secondary rounded-pill px-3">Edit</a>
+                            <form th:if="${v.status.name() == 'DRAFT'}"
+                                  th:action="@{/recruiter/vacancies/{id}/status(id=${v.id})}" method="post" class="d-inline">
+                                <input type="hidden" name="status" value="OPEN">
+                                <button type="submit" class="btn btn-sm btn-outline-success rounded-pill px-3">Open</button>
+                            </form>
+                            <form th:if="${v.status.name() == 'OPEN'}"
+                                  th:action="@{/recruiter/vacancies/{id}/status(id=${v.id})}" method="post" class="d-inline">
+                                <input type="hidden" name="status" value="CLOSED">
+                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">Close</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(vacancies)}">
+                    <td colspan="6" class="text-center py-5 text-muted">
+                        <i class="bi bi-briefcase fs-2 d-block mb-2"></i>
+                        No vacancies yet. Create your first one!
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

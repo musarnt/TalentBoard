@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Users')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Users</h2>
+        <a th:href="@{/admin/users/create-recruiter}" class="btn btn-primary">
+            <i class="bi bi-plus"></i> New Recruiter
+        </a>
+    </div>
+    <table class="table table-striped">
+        <thead>
+        <tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${users}">
+            <td th:text="${u.fullName}"></td>
+            <td th:text="${u.email}"></td>
+            <td><span class="badge" th:classappend="${u.role.name() == 'ADMIN' ? 'text-bg-danger' : (u.role.name() == 'RECRUITER' ? 'text-bg-primary' : 'text-bg-secondary')}" th:text="${u.role}"></span></td>
+            <td><span class="badge" th:classappend="${u.active ? 'text-bg-success' : 'text-bg-danger'}" th:text="${u.active ? 'Active' : 'Inactive'}"></span></td>
+            <td>
+                <form th:action="@{/admin/users/{id}/toggle(id=${u.id})}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-sm" th:classappend="${u.active ? 'btn-outline-danger' : 'btn-outline-success'}" th:text="${u.active ? 'Deactivate' : 'Activate'}"></button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

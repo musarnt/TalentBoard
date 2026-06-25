@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Application Detail')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container mt-5 mb-5">
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <div>
+            <a href="javascript:history.back()" class="text-decoration-none text-muted mb-2 d-inline-block fw-medium">
+                <i class="bi bi-arrow-left me-1"></i> Back
+            </a>
+            <h2 class="fw-bold text-dark mb-0">Application Detail</h2>
+        </div>
+        <div class="d-flex gap-2">
+            <a th:href="@{/recruiter/interviews/schedule/{id}(id=${application.id})}" class="btn btn-primary shadow-sm rounded-pill px-4 fw-medium">
+                <i class="bi bi-calendar-plus me-1"></i> Schedule Interview
+            </a>
+            <a th:href="@{/recruiter/interviews/application/{id}(id=${application.id})}" class="btn btn-outline-secondary rounded-pill px-4 fw-medium">
+                <i class="bi bi-camera-video me-1"></i> View Interviews
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card border-0 rounded-4 shadow-sm mb-4">
+                <div class="card-body p-4 p-md-5">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">
+                            <i class="bi bi-person fs-3"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold text-dark mb-1" th:text="${application.candidate.fullName}"></h4>
+                            <p class="text-muted mb-0"><i class="bi bi-envelope me-1"></i> <span th:text="${application.candidate.email}"></span></p>
+                        </div>
+                        <div class="ms-auto">
+                            <span class="badge-status px-3 py-2"
+                                  th:classappend="${
+                                      application.status.name() == 'PENDING' ? 'status-warning' :
+                                      (application.status.name() == 'ACCEPTED' ? 'status-success' :
+                                      (application.status.name() == 'REJECTED' ? 'status-danger' :
+                                      (application.status.name() == 'WITHDRAWN' ? 'status-info' : 'status-info')))
+                                  }"
+                                  th:text="${application.status}">
+                            </span>
+                        </div>
+                    </div>
+
+                    <hr class="text-muted opacity-25 my-4">
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <p class="text-muted small text-uppercase fw-semibold mb-1">Vacancy</p>
+                            <p class="fw-medium text-dark mb-0" th:text="${application.vacancy.title}"></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="text-muted small text-uppercase fw-semibold mb-1">Applied On</p>
+                            <p class="fw-medium text-dark mb-0" th:text="${application.applicationDate}"></p>
+                        </div>
+                    </div>
+
+                    <div th:if="${application.observations != null}">
+                        <p class="text-muted small text-uppercase fw-semibold mb-2">Observations</p>
+                        <div class="bg-light p-4 rounded-4 border">
+                            <pre class="mb-0 text-dark" style="white-space: pre-wrap; font-family: inherit;" th:text="${application.observations}"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="card border-0 rounded-4 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h6 class="fw-bold text-dark mb-3"><i class="bi bi-arrow-repeat text-primary me-2"></i>Change Status</h6>
+                    <form th:action="@{/recruiter/applications/{id}/status(id=${application.id})}" method="post">
+                        <div class="mb-3">
+                            <select name="status" class="form-select bg-light border-0 py-2">
+                                <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s == application.status}"></option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 rounded-pill fw-medium shadow-sm">Update Status</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card border-0 rounded-4 shadow-sm">
+                <div class="card-body p-4">
+                    <h6 class="fw-bold text-dark mb-3"><i class="bi bi-chat-left-text text-primary me-2"></i>Add Observation</h6>
+                    <form th:action="@{/recruiter/applications/{id}/observation(id=${application.id})}" method="post">
+                        <div class="mb-3">
+                            <textarea name="observation" class="form-control bg-light border-0" rows="3" placeholder="Type your notes here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-dark w-100 rounded-pill fw-medium shadow-sm">Save Observation</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

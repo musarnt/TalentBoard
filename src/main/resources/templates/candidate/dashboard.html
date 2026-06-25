@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container mt-5 mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-0">My Dashboard</h2>
+            <p class="text-muted mb-0">Track your applications and interviews</p>
+        </div>
+        <a th:href="@{/candidate/vacancies}" class="btn btn-primary shadow-sm px-4 d-none d-md-block">
+            Browse Vacancies
+        </a>
+    </div>
+
+    <h5 class="fw-bold text-dark mb-3"><i class="bi bi-file-earmark-person me-2 text-primary"></i>My Applications</h5>
+    <div class="table-card mb-5">
+        <div class="table-responsive">
+            <table class="table table-custom table-borderless table-hover">
+                <thead>
+                <tr>
+                    <th>Vacancy</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="a : ${applications}">
+                    <td class="fw-medium text-dark" th:text="${a.vacancy.title}"></td>
+                    <td class="text-muted" th:text="${a.applicationDate}"></td>
+                    <td>
+                            <span class="badge-status"
+                                  th:classappend="${
+                                      a.status.name() == 'PENDING' ? 'status-warning' :
+                                      (a.status.name() == 'ACCEPTED' ? 'status-success' :
+                                      (a.status.name() == 'REJECTED' ? 'status-danger' :
+                                      (a.status.name() == 'WITHDRAWN' ? 'status-info' : 'status-info')))
+                                  }"
+                                  th:text="${a.status}"></span>
+                    </td>
+                    <td class="text-end">
+                        <form th:if="${a.status.name() != 'HIRED' and a.status.name() != 'REJECTED' and a.status.name() != 'WITHDRAWN'}"
+                              th:action="@{/candidate/applications/{id}/withdraw(id=${a.id})}" method="post" class="d-inline"
+                              onsubmit="return confirm('Withdraw this application?')">
+                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                                <i class="bi bi-x-circle me-1"></i> Withdraw
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${applications.isEmpty()}">
+                    <td colspan="4" class="text-center py-5 text-muted">
+                        <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                        No applications yet.
+                        <a th:href="@{/candidate/vacancies}" class="text-decoration-none fw-medium mt-2 d-block">Browse vacancies</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <h5 class="fw-bold text-dark mb-3"><i class="bi bi-calendar-event me-2 text-primary"></i>My Interviews</h5>
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table table-custom table-borderless table-hover">
+                <thead>
+                <tr>
+                    <th>Vacancy</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Type</th>
+                    <th>Result</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="i : ${interviews}">
+                    <td class="fw-medium text-dark" th:text="${i.application.vacancy.title}"></td>
+                    <td class="text-muted" th:text="${i.interviewDate}"></td>
+                    <td class="text-muted" th:text="${i.interviewTime}"></td>
+                    <td th:text="${i.type}"></td>
+                    <td>
+                            <span class="badge-status"
+                                  th:classappend="${i.result.name() == 'APPROVED' ? 'status-success' : (i.result.name() == 'REJECTED' ? 'status-danger' : 'status-warning')}"
+                                  th:text="${i.result}"></span>
+                    </td>
+                </tr>
+                <tr th:if="${interviews.isEmpty()}">
+                    <td colspan="5" class="text-center py-5 text-muted">
+                        <i class="bi bi-calendar-x fs-2 d-block mb-2"></i>
+                        No interviews scheduled.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

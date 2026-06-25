@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('All Applications')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container mt-5 mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-0">All Applications</h2>
+            <p class="text-muted mb-0">Manage all candidates and their application processes</p>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table table-custom table-borderless table-hover">
+                <thead>
+                <tr>
+                    <th>Candidate</th>
+                    <th>Vacancy</th>
+                    <th>Application Date</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="a : ${applications}">
+                    <td class="fw-medium text-dark" th:text="${a.candidate.fullName}">Name</td>
+                    <td th:text="${a.vacancy.title}">Developer</td>
+                    <td class="text-muted" th:text="${a.applicationDate}">2026-06-25</td>
+
+                    <td>
+                            <span class="badge-status"
+                                  th:classappend="${
+                                      a.status == 'PENDING' ? 'status-warning' :
+                                      (a.status == 'ACCEPTED' ? 'status-success' :
+                                      (a.status == 'REJECTED' ? 'status-danger' : 'status-info'))
+                                  }"
+                                  th:text="${a.status}">STATUS</span>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(applications)}">
+                    <td colspan="4" class="text-center py-5 text-muted">
+                        <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                        No applications registered at the moment.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

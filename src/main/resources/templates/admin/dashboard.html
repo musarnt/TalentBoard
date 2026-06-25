@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Admin Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container mt-5 mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-0">Admin Dashboard</h2>
+            <p class="text-muted mb-0">TalentBoard platform overview</p>
+        </div>
+        <a th:href="@{/vacancies/new}" class="btn btn-primary shadow-sm px-4">
+            + New Vacancy
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card kpi-card users bg-white h-100">
+                <div class="card-body text-center">
+                    <h5 class="kpi-title">Total Users</h5>
+                    <h2 class="kpi-value" th:text="${totalUsers}">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card kpi-card open-vacancies bg-white h-100">
+                <div class="card-body text-center">
+                    <h5 class="kpi-title">Open Vacancies</h5>
+                    <h2 class="kpi-value" th:text="${openVacancies}">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card kpi-card total-vacancies bg-white h-100">
+                <div class="card-body text-center">
+                    <h5 class="kpi-title">Total Vacancies</h5>
+                    <h2 class="kpi-value" th:text="${totalVacancies}">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card kpi-card applications bg-white h-100">
+                <div class="card-body text-center">
+                    <h5 class="kpi-title">Applications</h5>
+                    <h2 class="kpi-value" th:text="${totalApplications}">0</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

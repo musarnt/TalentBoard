@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Vacancy')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+
+            <div class="form-card">
+                <div class="text-center mb-4">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle mb-3" style="width: 50px; height: 50px;">
+                        <i class="bi bi-briefcase fs-4"></i>
+                    </div>
+                    <h3 class="fw-bold text-dark" th:text="${vacancyId != null} ? 'Edit Vacancy' : 'Create Vacancy'">Vacancy</h3>
+                    <p class="text-muted" th:text="${vacancyId != null} ? 'Update the job offer details.' : 'Publish a new job offer to find the best candidates.'"></p>
+                </div>
+
+                <form th:action="${vacancyId != null} ? @{/recruiter/vacancies/edit/{id}(id=${vacancyId})} : @{/recruiter/vacancies/create}"
+                      method="post" th:object="${vacancyRequest}">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Title</label>
+                        <input type="text" th:field="*{title}" class="form-control"
+                               th:classappend="${#fields.hasErrors('title')} ? 'is-invalid'" required placeholder="e.g. Senior Java Developer">
+                        <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-medium">Description</label>
+                        <textarea th:field="*{description}" class="form-control" rows="5"
+                                  th:classappend="${#fields.hasErrors('description')} ? 'is-invalid'" required placeholder="Describe the responsibilities, requirements, and benefits..."></textarea>
+                        <span th:if="${#fields.hasErrors('description')}" th:errors="*{description}" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label fw-medium">Category</label>
+                            <input type="text" th:field="*{category}" class="form-control"
+                                   th:classappend="${#fields.hasErrors('category')} ? 'is-invalid'" required placeholder="e.g. Engineering">
+                            <span th:if="${#fields.hasErrors('category')}" th:errors="*{category}" class="invalid-feedback"></span>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label fw-medium">Work Modality</label>
+                            <select th:field="*{workModality}" class="form-select"
+                                    th:classappend="${#fields.hasErrors('workModality')} ? 'is-invalid'" required>
+                                <option value="">Select...</option>
+                                <option th:each="mod : ${modalities ?: T(com.talentboard.enums.WorkModality).values()}" th:value="${mod}" th:text="${mod}"></option>
+                            </select>
+                            <span th:if="${#fields.hasErrors('workModality')}" th:errors="*{workModality}" class="invalid-feedback"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label fw-medium">Minimum Salary <span class="text-muted fw-normal small">(Optional)</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-currency-dollar"></i></span>
+                                <input type="number" step="0.01" th:field="*{salaryMin}" class="form-control" placeholder="0.00">
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label fw-medium">Maximum Salary <span class="text-muted fw-normal small">(Optional)</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-currency-dollar"></i></span>
+                                <input type="number" step="0.01" th:field="*{salaryMax}" class="form-control" placeholder="0.00">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <a th:href="@{/recruiter/vacancies}" class="btn btn-light px-4">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4 shadow-sm"
+                                th:text="${vacancyId != null} ? 'Update Vacancy' : 'Create Vacancy'">Save</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>
